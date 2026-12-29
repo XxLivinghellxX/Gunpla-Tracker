@@ -288,12 +288,9 @@ class Program
                                 }
                                 modifyKit.Name = newName;
                                 Console.WriteLine($"Name updated to '{modifyKit.Name}' successfully.");
-                                break;
-                                                              
+                                break;                                 
                             }
                             break;  
-                            
-                           
 
                         case "GRADE":
                             Console.WriteLine();

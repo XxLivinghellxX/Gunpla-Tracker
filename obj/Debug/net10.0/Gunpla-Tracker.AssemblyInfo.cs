@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Gunpla-Tracker")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fe55f693750ba77538cbffec22e7deec0bb4d013")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+229094671bb4145bf9e0d331a25e1a5c05f6bf9e")]
 [assembly: System.Reflection.AssemblyProductAttribute("Gunpla-Tracker")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Gunpla-Tracker")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

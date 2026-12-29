@@ -283,7 +283,7 @@ class Program
                                 Console.WriteLine("Kit name cannot be empty.");
                                 continue;
                             }
-                            modifyKit.Name = newName() ?? "";
+                            modifyKit.Name = newName;
                             Console.WriteLine($"Name updated to '{modifyKit.Name}' successfully.");
                             break;
 

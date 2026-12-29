@@ -276,16 +276,24 @@ class Program
                     {
                         case "NAME":
                             Console.WriteLine();
-                            Console.WriteLine("Enter the new name for the kit: ");
-                            string newName = Console.ReadLine() ?? "";
-                            if (string.IsNullOrWhiteSpace(newName))
+                            
+                            while (true)
                             {
-                                Console.WriteLine("Kit name cannot be empty.");
-                                continue;
+                                Console.WriteLine("Enter the new name for the kit: ");
+                                string newName = Console.ReadLine() ?? "";
+                                if (string.IsNullOrWhiteSpace(newName))
+                                {
+                                    Console.WriteLine("Kit name cannot be empty. Please try again.");
+                                    continue;
+                                }
+                                modifyKit.Name = newName;
+                                Console.WriteLine($"Name updated to '{modifyKit.Name}' successfully.");
+                                break;
+                                                              
                             }
-                            modifyKit.Name = newName;
-                            Console.WriteLine($"Name updated to '{modifyKit.Name}' successfully.");
-                            break;
+                            break;  
+                            
+                           
 
                         case "GRADE":
                             Console.WriteLine();

@@ -56,6 +56,27 @@ class Program
         #endregion
     }
 
+    static T GetValidEnum<T>(string prompt) where T : struct, Enum
+    {
+        while (true)
+        {
+            Console.WriteLine(prompt);
+
+            string input = Console.ReadLine() ?? "";
+
+            if (Enum.TryParse<T>(input, true, out T result)
+            && Enum.IsDefined(typeof(T), result))
+            {
+                return result;
+            }
+
+            Console.WriteLine("Invalid input. Please try again.");
+            Console.WriteLine();
+        }
+    }
+
+
+
     static bool GoBackToMenu(string input)
     {
         if (input.Equals("O", StringComparison.OrdinalIgnoreCase))
@@ -101,83 +122,26 @@ class Program
 
         //grade selection
         Console.WriteLine();
-        Console.WriteLine("Enter the grade of the Gunpla kit (Haro_BearGuy, EG, SD, MGSD, HG, RG, MG, FM, MGEX, PG, Other): ");
-        bool validGrade = false;
-        while (!validGrade)
-        {
-
-            string gradeInput = Console.ReadLine() ?? "";
-            if (Enum.TryParse(gradeInput, true, out GunplaGrade grade)
-                && Enum.IsDefined(typeof(GunplaGrade), grade))
-            {
-                newKit.Grade = grade;
-                validGrade = true;
-            }
-            else
-            {
-                Console.WriteLine("Invalid grade. Please enter a valid grade (Haro_BearGuy, EG, SD, MGSD, HG, RG, MG, FM, MGEX, PG, Other).");
-            }
-        }
+        newKit.Grade = GetValidEnum<GunplaGrade>(
+            "Enter the grade of the Gunpla kit (Haro_BearGuy, EG, SD, MGSD, HG, RG, MG, FM, MGEX, PG, Other): " );
 
         //build status selection
         Console.WriteLine();
-        Console.WriteLine("Enter the build status of the Gunpla kit (NotStarted, InProgress, Completed): ");
-        bool validStatus = false;
-        while (!validStatus)
-        {
-            string statusInput = Console.ReadLine() ?? "";
-            if (Enum.TryParse(statusInput, true, out BuildStatus status)
-                && Enum.IsDefined(typeof(BuildStatus), status))
-            {
-                newKit.Status = status;
-                validStatus = true;
-            }
-            else
-            {
-                Console.WriteLine("Invalid status. Please enter a valid status (NotStarted, InProgress, Completed).");
-            }
-        }
+        newKit.Status = GetValidEnum<BuildStatus>(
+            "Enter the build status (NotStarted, InProgress, Completed): ");
 
         // Build stage selection
+        Console.WriteLine();
         if (newKit.Status == BuildStatus.InProgress)
         {
-            Console.WriteLine();
-            Console.WriteLine("Enter the current build stage (Build, Paint, PanelLine, Decal, Decoration): ");
-            bool validStage = false;
-            while (!validStage)
-            {
-                string stageInput = Console.ReadLine() ?? "";
-                if (Enum.TryParse(stageInput, true, out BuildStage stage)
-                    && Enum.IsDefined(typeof(BuildStage), stage))
-                {
-                    newKit.Stage = stage;
-                    validStage = true;
-                }
-                else
-                {
-                    Console.WriteLine("Invalid stage. Please enter a valid stage.");
-                }
-            }
+            newKit.Stage = GetValidEnum<BuildStage>(
+                "Enter the current build stage (Build, Paint, PanelLine, Decal, Decoration): ");        
         }
 
         //build type selection
         Console.WriteLine();
-        Console.WriteLine("Enter the build type of the Gunpla kit (StraightBuild, PaintBuild, CustomBuild, ClearKit_SpecialCoating, NotSpecified): ");
-        bool validType = false;
-        while (!validType)
-        {
-            string typeInput = Console.ReadLine() ?? "";
-            if (Enum.TryParse(typeInput, true, out BuildType type)
-                && Enum.IsDefined(typeof(BuildType), type))
-            {
-                newKit.Type = type;
-                validType = true;
-            }
-            else
-            {
-                Console.WriteLine("Invalid type. Please enter a valid type (StraightBuild, PaintBuild, CustomBuild, ClearKit_SpecialCoating, NotSpecified).");
-            }
-        }
+        newKit.Type = GetValidEnum<BuildType>(
+            "Enter the build type (StraightBuild, PaintBuild, CustomBuild, ClearKit_SpecialCoating, NotSpecified): ");
 
         //Add kit to a list
         //static void AddNewGunpla(List<GunplaKit> ownedKits);

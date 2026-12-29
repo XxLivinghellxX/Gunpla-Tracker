@@ -307,6 +307,7 @@ class Program
                                     if (status != BuildStatus.InProgress)
                                     {
                                         modifyKit.Stage = null;
+                                        Console.WriteLine("Build stage has been cleared.");
                                     }
                                     Console.WriteLine($"Status updated to '{modifyKit.Status}' successfully.");
                                 }

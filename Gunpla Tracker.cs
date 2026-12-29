@@ -196,9 +196,8 @@ class Program
         string ExitOption = Console.ReadLine();
         if (ExitOption.Equals("X", StringComparison.OrdinalIgnoreCase))
         {
-            running = false;
             Console.WriteLine("Have a good day building Gunplas!");
-            break;
+            Environment.Exit(0);
         }
     }
     static void ModifyExistingKit(List<GunplaKit> ownedKits)
@@ -408,9 +407,8 @@ class Program
         string ExitOption = Console.ReadLine();
         if (ExitOption.Equals("X", StringComparison.OrdinalIgnoreCase))
         {
-            running = false;
             Console.WriteLine("Have a good day building Gunplas!");
-            break;
+            Environment.Exit(0);
         }
     }
 

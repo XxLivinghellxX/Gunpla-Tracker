@@ -1,0 +1,5 @@
+C:\Users\User\Documents\GitHub\Gunpla-Tracker\obj\Debug\net10.0\Gunpla-Tracker.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Documents\GitHub\Gunpla-Tracker\obj\Debug\net10.0\Gunpla-Tracker.AssemblyInfoInputs.cache
+C:\Users\User\Documents\GitHub\Gunpla-Tracker\obj\Debug\net10.0\Gunpla-Tracker.AssemblyInfo.cs
+C:\Users\User\Documents\GitHub\Gunpla-Tracker\obj\Debug\net10.0\Gunpla-Tracker.csproj.CoreCompileInputs.cache
+C:\Users\User\Documents\GitHub\Gunpla-Tracker\obj\Debug\net10.0\Gunpla-Tracker.sourcelink.json

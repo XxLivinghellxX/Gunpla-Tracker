@@ -4,25 +4,25 @@ class Program
     {
         List<GunplaKit> ownedKits = new List<GunplaKit>();
 
-        #region manualData 
-        {
-            GunplaKit kit1 = new GunplaKit();
-            kit1.Name = "Destiny Gundam";
-            kit1.Grade = GunplaGrade.HG;
-            kit1.Status = BuildStatus.Completed;
-            kit1.Type = BuildType.StraightBuild;
-            ownedKits.Add(kit1);
-        }
+        //#region manualData 
+        //{
+        //    GunplaKit kit1 = new GunplaKit();
+        //    kit1.Name = "Destiny Gundam";
+        //    kit1.Grade = GunplaGrade.HG;
+        //    kit1.Status = BuildStatus.Completed;
+        //    kit1.Type = BuildType.StraightBuild;
+        //    ownedKits.Add(kit1);
+        //}
 
-        {
-            GunplaKit kit2 = new GunplaKit();
-            kit2.Name = "Unicorn Gundam";
-            kit2.Grade = GunplaGrade.HG;
-            kit2.Status = BuildStatus.Completed;
-            kit2.Type = BuildType.CustomBuild;
-            ownedKits.Add(kit2);
-        }
-        #endregion
+        //{
+        //    GunplaKit kit2 = new GunplaKit();
+        //    kit2.Name = "Unicorn Gundam";
+        //    kit2.Grade = GunplaGrade.HG;
+        //    kit2.Status = BuildStatus.Completed;
+        //    kit2.Type = BuildType.CustomBuild;
+        //    ownedKits.Add(kit2);
+        //}
+        //#endregion
 
         #region mainLoop
         bool running = true;
@@ -201,7 +201,21 @@ class Program
         }
     }
     static void ModifyExistingKit(List<GunplaKit> ownedKits)
-    {
+    {   
+        if (ownedKits.Count == 0)
+        {
+            Console.WriteLine("You have no kits. Time to buy more!");
+            Console.WriteLine();
+            Console.WriteLine("Would you like to continue (Press [X]) to close the application)");
+            string ExitOption = Console.ReadLine();
+            if (ExitOption.Equals("X", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Have a good day building Gunplas!");
+                Environment.Exit(0);
+            }
+            return;
+        }
+
         Console.WriteLine();
         Console.WriteLine("Which kit would you like to modify? Please enter the name of the kit: ");
         string kitToModify = Console.ReadLine() ?? "";
@@ -403,6 +417,11 @@ class Program
         Console.WriteLine("=====================================");
         Console.WriteLine("      YOUR GUNPLA COLLECTION (" + ownedKits.Count + ")");
         Console.WriteLine("=====================================");
+
+        if (ownedKits.Count == 0)
+        {
+            Console.WriteLine("You have no kits. Time to buy more!");
+        }
 
         foreach (GunplaKit kit in ownedKits)
         {

@@ -44,9 +44,8 @@ class Program
                     break;
 
                 case "X":
-                    //  running = false;
+                    running = false;
                     Console.WriteLine("Have a good day building Gunplas!");
-                    Environment.Exit(0);
                     break;
 
                 default:
@@ -197,6 +196,7 @@ class Program
         string ExitOption = Console.ReadLine();
         if (ExitOption.Equals("X", StringComparison.OrdinalIgnoreCase))
         {
+            Console.WriteLine("Have a good day building Gunplas!");
             Environment.Exit(0);
         }
     }
@@ -407,6 +407,7 @@ class Program
         string ExitOption = Console.ReadLine();
         if (ExitOption.Equals("X", StringComparison.OrdinalIgnoreCase))
         {
+            Console.WriteLine("Have a good day building Gunplas!");
             Environment.Exit(0);
         }
     }

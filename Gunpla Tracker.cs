@@ -277,7 +277,13 @@ class Program
                         case "NAME":
                             Console.WriteLine();
                             Console.WriteLine("Enter the new name for the kit: ");
-                            modifyKit.Name = Console.ReadLine() ?? "";
+                            string newName = Console.ReadLine() ?? "";
+                            if (string.IsNullOrWhiteSpace(newName))
+                            {
+                                Console.WriteLine("Kit name cannot be empty.");
+                                continue;
+                            }
+                            modifyKit.Name = newName() ?? "";
                             Console.WriteLine($"Name updated to '{modifyKit.Name}' successfully.");
                             break;
 

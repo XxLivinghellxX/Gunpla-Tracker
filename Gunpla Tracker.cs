@@ -65,7 +65,7 @@ class Program
             string input = Console.ReadLine() ?? "";
 
             if (Enum.TryParse<T>(input, true, out T result)
-            && Enum.IsDefined(typeof(T), result))
+                && Enum.IsDefined(typeof(T), result))
             {
                 return result;
             }

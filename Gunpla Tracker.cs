@@ -270,103 +270,57 @@ class Program
                             }
                             break;  
 
+
                         case "GRADE":
                             Console.WriteLine();
-                            Console.WriteLine("Enter the new grade for the kit (Haro_BearGuy, EG, SD, MGSD, HG, RG, MG, FM, MGEX, PG, Other): ");
-                            bool modifyValidGrade = false;
-                            while (!modifyValidGrade)
-                            {
-                                string gradeInput = Console.ReadLine() ?? "";
-                                if (Enum.TryParse(gradeInput, true, out GunplaGrade grade)
-                                    && Enum.IsDefined(typeof(GunplaGrade), grade))
-                                {
-                                    modifyKit.Grade = grade;
-                                    modifyValidGrade = true;
-                                    Console.WriteLine($"Grade updated to '{modifyKit.Grade}' successfully.");
-                                }
-                                else
-                                {
-                                    Console.WriteLine("Invalid grade. Please enter a valid grade.");
-                                }
-                            }
+                            modifyKit.Grade = GetValidEnum<GunplaGrade>(
+                                "Enter the new grade for the kit (Haro_BearGuy, EG, SD, MGSD, HG, RG, MG, FM, MGEX, PG, Other): ");
+                            Console.WriteLine($"Grade updated to '{modifyKit.Grade}' successfully.");
                             break;
+                             
 
                         case "STATUS":
                             Console.WriteLine();
-                            Console.WriteLine("Enter the new status for the kit (NotStarted, InProgress, Completed): ");
-                            bool modifyValidStatus = false;
-                            while (!modifyValidStatus)
+                            modifyKit.Status = GetValidEnum<BuildStatus>(
+                                "Enter the new status for the kit (NotStarted, InProgress, Completed): ");
+                            if (modifyKit.Status != BuildStatus.InProgress)
                             {
-                                string statusInput = Console.ReadLine() ?? "";
-                                if (Enum.TryParse(statusInput, true, out BuildStatus status)
-                                    && Enum.IsDefined(typeof(BuildStatus), status))
-                                {
-                                    modifyKit.Status = status;
-                                    modifyValidStatus = true;
-
-                                    if (status != BuildStatus.InProgress)
-                                    {
-                                        modifyKit.Stage = null;
-                                        Console.WriteLine("Build stage has been cleared.");
-                                    }
-                                    Console.WriteLine($"Status updated to '{modifyKit.Status}' successfully.");
-                                }
-                                else
-                                {
-                                    Console.WriteLine("Invalid status. Please enter a valid status.");
-                                }
+                                modifyKit.Stage = null;
+                                Console.WriteLine("Build stage has been cleared.");
                             }
+                            Console.WriteLine($"Status updated to '{modifyKit.Status}' successfully.");
                             break;
+
 
                         case "STAGE":
                             Console.WriteLine();
                             if (modifyKit.Status == BuildStatus.InProgress)
                             {
-                                Console.WriteLine("Enter the new stage for the kit (Build, Paint, PanelLine, Decal, Decoration): ");
-                                bool modifyValidStage = false;
-                                while (!modifyValidStage)
+                                modifyKit.Stage = GetValidEnum<BuildStage>(
+                                    "Enter the new stage for the kit (Build, Paint, PanelLine, Decal, Decoration): ");
+                                Console.WriteLine($"Stage updated to '{modifyKit.Stage}' successfully.");
+                                
+                                if (modifyKit.Stage != null)
                                 {
-                                    string stageInput = Console.ReadLine() ?? "";
-                                    if (Enum.TryParse(stageInput, true, out BuildStage stage)
-                                        && Enum.IsDefined(typeof(BuildStage), stage))
-                                    {
-                                        modifyKit.Stage = stage;
-                                        modifyValidStage = true;
-                                        Console.WriteLine($"Stage updated to '{modifyKit.Stage}' successfully.");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("Invalid stage. Please enter a valid stage.");
-                                    }
+                                    modifyKit.Stage = null;
+                                    Console.WriteLine("The kit is not InProgress. Building stage has been cleared.");
                                 }
-                            }
+                            }  
                             else
                             {
                                 Console.WriteLine("Stage can only be modified if the status is InProgress."); //check if the stage is not null when status is not inprogress, if not null, clear stage to null and inform user that stage has been cleared
                                 Console.WriteLine();
                             }
                             break;
+                            
 
                         case "TYPE":
                             Console.WriteLine();
-                            Console.WriteLine("Enter the new type for the kit (StraightBuild, PaintBuild, CustomBuild, ClearKit_SpecialCoating, NotSpecified): ");
-                            bool modifyValidType = false;
-                            while (!modifyValidType)
-                            {
-                                string typeInput = Console.ReadLine() ?? "";
-                                if (Enum.TryParse(typeInput, true, out BuildType type)
-                                    && Enum.IsDefined(typeof(BuildType), type))
-                                {
-                                    modifyKit.Type = type;
-                                    modifyValidType = true;
-                                    Console.WriteLine($"Type updated to '{modifyKit.Type}' successfully.");
-                                }
-                                else
-                                {
-                                    Console.WriteLine("Invalid type. Please enter a valid type.");
-                                }
-                            }
+                            modifyKit.Type = GetValidEnum<BuildType>(
+                                "Enter the new type for the kit (StraightBuild, PaintBuild, CustomBuild, ClearKit_SpecialCoating, NotSpecified): ");
+                            Console.WriteLine($"Type updated to '{modifyKit.Type}' successfully.");
                             break;
+
 
                         default:
                             Console.WriteLine("Invalid option. Please try again.");

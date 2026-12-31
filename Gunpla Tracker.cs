@@ -302,16 +302,8 @@ class Program
                             }  
                             else 
                             {
-                                if (modifyKit.Stage != null)
-                                {
-                                    modifyKit.Stage = null;
-                                    Console.WriteLine("The kit is not InProgress. Building stage has been cleared.");
-                                }
-                                else
-                                {
-                                    Console.WriteLine("Stage can only be modified if the status is InProgress."); 
-                                    Console.WriteLine();
-                                }
+                                Console.WriteLine("Stage can only be modified if the status is InProgress."); 
+                                Console.WriteLine();
                             }
                             break;
                             

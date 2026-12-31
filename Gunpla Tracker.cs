@@ -286,7 +286,7 @@ class Program
                             if (modifyKit.Status != BuildStatus.InProgress)
                             {
                                 modifyKit.Stage = null;
-                                Console.WriteLine("Build stage has been cleared.");
+                                Console.WriteLine("The kit is not InProgress. Build stage has been cleared.");
                             }
                             Console.WriteLine($"Status updated to '{modifyKit.Status}' successfully.");
                             break;
@@ -299,17 +299,19 @@ class Program
                                 modifyKit.Stage = GetValidEnum<BuildStage>(
                                     "Enter the new stage for the kit (Build, Paint, PanelLine, Decal, Decoration): ");
                                 Console.WriteLine($"Stage updated to '{modifyKit.Stage}' successfully.");
-                                
+                            }  
+                            else 
+                            {
                                 if (modifyKit.Stage != null)
                                 {
                                     modifyKit.Stage = null;
                                     Console.WriteLine("The kit is not InProgress. Building stage has been cleared.");
                                 }
-                            }  
-                            else
-                            {
-                                Console.WriteLine("Stage can only be modified if the status is InProgress."); //check if the stage is not null when status is not inprogress, if not null, clear stage to null and inform user that stage has been cleared
-                                Console.WriteLine();
+                                else
+                                {
+                                    Console.WriteLine("Stage can only be modified if the status is InProgress."); 
+                                    Console.WriteLine();
+                                }
                             }
                             break;
                             

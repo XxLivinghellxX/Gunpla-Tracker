@@ -201,7 +201,6 @@ class Program
                 {
                     matchingKits.Add(kit);
                     matchCount++;
-
                 }
             }
 
@@ -212,7 +211,7 @@ class Program
                 kitToModify = Console.ReadLine() ?? "";
                 if (GoBackToMenu(kitToModify))
                 {
-                    break; 
+                    return; 
                 }
             }
 
@@ -233,14 +232,15 @@ class Program
                 
                     if (GoBackToMenu(kitToModify))
                     {   
-                        ValidateKitName = true;
-                        break;
+                        return; 
                     }
                     else if (int.TryParse(kitToModify, out int selectedIndex) && selectedIndex >= 1 && selectedIndex <= matchingKits.Count)
                     {
                         modifyKit = matchingKits[selectedIndex - 1];
                         ValidateKitName = true;
+                        matchCount = 1; 
                         break;
+                       
                     }
                     else
                     {
@@ -251,102 +251,105 @@ class Program
 
             else if (matchCount == 1 )
             {
+                modifyKit = matchingKits[0];
                 ValidateKitName = true;
+            }
+        }
 
-                while (true)
+        while (true)
+            {
+                Console.WriteLine();
+                Console.WriteLine("=====================================");
+                Console.WriteLine("     Modifying kit: " + modifyKit.Name);
+                Console.WriteLine("=====================================");
+                Console.WriteLine($"Name       : {modifyKit.Name}");
+                Console.WriteLine($"Grade      : {modifyKit.Grade}");
+                Console.WriteLine($"Status     : {modifyKit.Status}");
+                Console.WriteLine($"Stage      : {modifyKit.Stage}");
+                Console.WriteLine($"Build Type : {modifyKit.Type}");
+                Console.WriteLine("=====================================");
+                Console.WriteLine();
+                Console.WriteLine("What would you like to modify? [Name, Grade, Status, Stage, Type] or [O] to go back to menu.");
+                string continueEdit = Console.ReadLine() ?? "";
+                if (GoBackToMenu(continueEdit))
                 {
-                    Console.WriteLine();
-                    Console.WriteLine("=====================================");
-                    Console.WriteLine("     Modifying kit: " + modifyKit.Name);
-                    Console.WriteLine("=====================================");
-                    Console.WriteLine($"Name       : {modifyKit.Name}");
-                    Console.WriteLine($"Grade      : {modifyKit.Grade}");
-                    Console.WriteLine($"Status     : {modifyKit.Status}");
-                    Console.WriteLine($"Stage      : {modifyKit.Stage}");
-                    Console.WriteLine($"Build Type : {modifyKit.Type}");
-                    Console.WriteLine("=====================================");
-                    Console.WriteLine();
-                    Console.WriteLine("What would you like to modify? [Name, Grade, Status, Stage, Type] or [O] to go back to menu.");
-                    string continueEdit = Console.ReadLine() ?? "";
-                    if (GoBackToMenu(continueEdit))
-                    {
-                        break;
-                    }
+                    break;
+                }
 
-                    switch (continueEdit.ToUpper())
-                    {
-                        case "NAME":
-                            Console.WriteLine();
+                switch (continueEdit.ToUpper())
+                {
+                    case "NAME":
+                        Console.WriteLine();
                             
-                            while (true)
+                        while (true)
+                        {
+                            Console.WriteLine("Enter the new name for the kit: ");
+                            string newName = Console.ReadLine() ?? "";
+                            if (string.IsNullOrWhiteSpace(newName))
                             {
-                                Console.WriteLine("Enter the new name for the kit: ");
-                                string newName = Console.ReadLine() ?? "";
-                                if (string.IsNullOrWhiteSpace(newName))
-                                {
-                                    Console.WriteLine("Kit name cannot be empty. Please try again.");
-                                    continue;
-                                }
-                                modifyKit.Name = newName;
-                                Console.WriteLine($"Name updated to '{modifyKit.Name}' successfully.");
-                                break;                                 
+                                Console.WriteLine("Kit name cannot be empty. Please try again.");
+                                continue;
                             }
-                            break;  
+                            modifyKit.Name = newName;
+                            Console.WriteLine($"Name updated to '{modifyKit.Name}' successfully.");
+                            break;                                 
+                        }
+                        break;  
 
 
-                        case "GRADE":
-                            Console.WriteLine();
-                            modifyKit.Grade = GetValidEnum<GunplaGrade>(
-                                "Enter the new grade for the kit (Haro_BearGuy, EG, SD, MGSD, HG, RG, MG, FM, MGEX, PG, Other): ");
-                            Console.WriteLine($"Grade updated to '{modifyKit.Grade}' successfully.");
-                            break;
+                    case "GRADE":
+                        Console.WriteLine();
+                        modifyKit.Grade = GetValidEnum<GunplaGrade>(
+                            "Enter the new grade for the kit (Haro_BearGuy, EG, SD, MGSD, HG, RG, MG, FM, MGEX, PG, Other): ");
+                        Console.WriteLine($"Grade updated to '{modifyKit.Grade}' successfully.");
+                        break;
                              
 
-                        case "STATUS":
-                            Console.WriteLine();
-                            modifyKit.Status = GetValidEnum<BuildStatus>(
-                                "Enter the new status for the kit (NotStarted, InProgress, Completed): ");
-                            if (modifyKit.Status != BuildStatus.InProgress)
-                            {
-                                modifyKit.Stage = null;
-                                Console.WriteLine("The kit is not InProgress. Build stage has been cleared.");
-                            }
-                            Console.WriteLine($"Status updated to '{modifyKit.Status}' successfully.");
-                            break;
+                    case "STATUS":
+                        Console.WriteLine();
+                        modifyKit.Status = GetValidEnum<BuildStatus>(
+                            "Enter the new status for the kit (NotStarted, InProgress, Completed): ");
+                        if (modifyKit.Status != BuildStatus.InProgress)
+                        {
+                            modifyKit.Stage = null;
+                            Console.WriteLine("The kit is not InProgress. Build stage has been cleared.");
+                        }
+                        Console.WriteLine($"Status updated to '{modifyKit.Status}' successfully.");
+                        break;
 
 
-                        case "STAGE":
+                    case "STAGE":
+                        Console.WriteLine();
+                        if (modifyKit.Status == BuildStatus.InProgress)
+                        {
+                            modifyKit.Stage = GetValidEnum<BuildStage>(
+                                "Enter the new stage for the kit (Build, Paint, PanelLine, Decal, Decoration): ");
+                            Console.WriteLine($"Stage updated to '{modifyKit.Stage}' successfully.");
+                        }  
+                        else 
+                        {
+                            Console.WriteLine("Stage can only be modified if the status is InProgress."); 
                             Console.WriteLine();
-                            if (modifyKit.Status == BuildStatus.InProgress)
-                            {
-                                modifyKit.Stage = GetValidEnum<BuildStage>(
-                                    "Enter the new stage for the kit (Build, Paint, PanelLine, Decal, Decoration): ");
-                                Console.WriteLine($"Stage updated to '{modifyKit.Stage}' successfully.");
-                            }  
-                            else 
-                            {
-                                Console.WriteLine("Stage can only be modified if the status is InProgress."); 
-                                Console.WriteLine();
-                            }
-                            break;
+                        }
+                        break;
                             
 
-                        case "TYPE":
-                            Console.WriteLine();
-                            modifyKit.Type = GetValidEnum<BuildType>(
-                                "Enter the new type for the kit (StraightBuild, PaintBuild, CustomBuild, ClearKit_SpecialCoating, NotSpecified): ");
-                            Console.WriteLine($"Type updated to '{modifyKit.Type}' successfully.");
-                            break;
+                    case "TYPE":
+                        Console.WriteLine();
+                        modifyKit.Type = GetValidEnum<BuildType>(
+                            "Enter the new type for the kit (StraightBuild, PaintBuild, CustomBuild, ClearKit_SpecialCoating, NotSpecified): ");
+                        Console.WriteLine($"Type updated to '{modifyKit.Type}' successfully.");
+                        break;
 
 
-                        default:
-                            Console.WriteLine("Invalid option. Please try again.");
-                            break;
-                    }
+                    default:
+                        Console.WriteLine("Invalid option. Please try again.");
+                        break;
+                    
                 }
             }
         }
-    }
+    
     static void ViewCollection(List<GunplaKit> ownedKits)
     {
         Console.WriteLine();

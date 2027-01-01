@@ -168,11 +168,11 @@ class Program
     }
     static void ModifyExistingKit(List<GunplaKit> ownedKits)
     {   
-        if (ownedKits.Count == 0)
+        if (ownedKits.Count == 0) //user never has any kits
         {
             Console.WriteLine("You have no kits. Time to buy more!");
             Console.WriteLine();
-            Console.WriteLine("Would you like to continue (Press [X]) to close the application)");
+            Console.WriteLine("Would you like to continue (Press [x]) to close the application)");
             string ExitOption = Console.ReadLine() ?? "";
             HandleNavigation(ExitOption);
             return;
@@ -185,10 +185,8 @@ class Program
         bool ValidateKitName = false;
         GunplaKit? modifyKit = null;
 
-        //Search for the kit
-        while (!ValidateKitName)
+        while (!ValidateKitName)   //Search for the kit
         {
-            modifyKit = null;
             Console.WriteLine("Search result...");
             List<GunplaKit> matchingKits = FindMatchingKits(ownedKits, kitToModify);
             int matchCount = matchingKits.Count;
@@ -228,7 +226,6 @@ class Program
                         modifyKit = matchingKits[selectedIndex - 1];
                         ValidateKitName = true;
                         break;
-                       
                     }
                     else
                     {
@@ -244,7 +241,7 @@ class Program
             }
         }
 
-        while (modifyKit != null)
+        while (modifyKit != null) //Found exact kit, now allow user to modify the kit
             {
                 Console.WriteLine();
                 Console.WriteLine("=====================================");
@@ -337,9 +334,7 @@ class Program
                 }
             }
         }
-
-
-    static List<GunplaKit> FindMatchingKits( List<GunplaKit> ownedKits, string searchTerm)
+    static List<GunplaKit> FindMatchingKits( List<GunplaKit> ownedKits, string searchTerm) //search for matching kits based on user input
     {
         List<GunplaKit> matchingKits = new List<GunplaKit>();
         if (string.IsNullOrWhiteSpace(searchTerm)) //return empty list if search term is null or whitespace. no need to search thorugh whole list

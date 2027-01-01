@@ -56,7 +56,7 @@ class Program
         #endregion
     }
 
-    static T GetValidEnum<T>(string prompt) where T : struct, Enum
+    static T GetValidEnum<T>(string prompt) where T : struct, Enum //check user input for valid enum 
     {
         while (true)
         {
@@ -75,14 +75,22 @@ class Program
         }
     }
 
-
-    static bool GoBackToMenu(string input)
+    static bool HandleNavigation(string input)
     {
+        if (input.Equals("X", StringComparison.OrdinalIgnoreCase)) // if user enter x, exit the application
+        {
+            Console.WriteLine("Exiting Gunpla Build Tracker... Have a good day building Gunplas!");
+            Console.WriteLine();
+            Environment.Exit(0);
+        }
+
         if (input.Equals("O", StringComparison.OrdinalIgnoreCase))
         {
+            Console.WriteLine("Returning to the main menu...");
             Console.WriteLine();
             return true;
         }
+        // return input.Equals("O", StringComparison.OrdinalIgnoreCase); // if user enter o, return true.
         return false;
     }
 
@@ -157,11 +165,7 @@ class Program
         Console.WriteLine("=====================================");
         Console.WriteLine("Would you like to continue (Press [X]) to close the application)");
         string ExitOption = Console.ReadLine()  ?? "";
-        if (ExitOption.Equals("X", StringComparison.OrdinalIgnoreCase))
-        {
-            Console.WriteLine("Have a good day building Gunplas!");
-            Environment.Exit(0);
-        }
+        HandleNavigation(ExitOption);
     }
     static void ModifyExistingKit(List<GunplaKit> ownedKits)
     {   
@@ -171,11 +175,7 @@ class Program
             Console.WriteLine();
             Console.WriteLine("Would you like to continue (Press [X]) to close the application)");
             string ExitOption = Console.ReadLine() ?? "";
-            if (ExitOption.Equals("X", StringComparison.OrdinalIgnoreCase))
-            {
-                Console.WriteLine("Have a good day building Gunplas!");
-                Environment.Exit(0);
-            }
+            HandleNavigation(ExitOption);
             return;
         }
 
@@ -209,7 +209,7 @@ class Program
                 Console.WriteLine();
                 Console.WriteLine("No matching kits found. Please enter a valid kit name or press [O] to go back to menu.");
                 kitToModify = Console.ReadLine() ?? "";
-                if (GoBackToMenu(kitToModify))
+                if (HandleNavigation(kitToModify))
                 {
                     return; 
                 }
@@ -230,7 +230,7 @@ class Program
                     Console.WriteLine("Enter the number of the kit you want to modify, or press [O] to go back to menu.");
                     kitToModify = Console.ReadLine() ?? "";
                 
-                    if (GoBackToMenu(kitToModify))
+                    if (HandleNavigation(kitToModify))
                     {   
                         return; 
                     }
@@ -271,7 +271,7 @@ class Program
                 Console.WriteLine();
                 Console.WriteLine("What would you like to modify? [Name, Grade, Status, Stage, Type] or [O] to go back to menu.");
                 string continueEdit = Console.ReadLine() ?? "";
-                if (GoBackToMenu(continueEdit))
+                if (HandleNavigation(continueEdit))
                 {
                     break;
                 }
@@ -349,6 +349,20 @@ class Program
                 }
             }
         }
+
+
+    static List<GunplaKit> FindMatchingKits( List<GunplaKit> ownedKits, string searchTerm)
+    {
+        List<GunplaKit> matchingKits = new List<GunplaKit>();
+        foreach (GunplaKit kit in ownedKits)
+        {
+            if (kit.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+            {
+                matchingKits.Add(kit);
+            }
+        }
+    return matchingKits;
+}  
     
     static void ViewCollection(List<GunplaKit> ownedKits)
     {
@@ -373,12 +387,8 @@ class Program
         }
         Console.WriteLine();
         Console.WriteLine("Would you like to continue (Press [X]) to close the application)");
-        string ExitOption = Console.ReadLine() ?? "";
-        if (ExitOption.Equals("X", StringComparison.OrdinalIgnoreCase))
-        {
-            Console.WriteLine("Have a good day building Gunplas!");
-            Environment.Exit(0);
-        }
+        string ExitOption = Console.ReadLine()  ?? "";
+        HandleNavigation(ExitOption);
     }
 
     #region stat

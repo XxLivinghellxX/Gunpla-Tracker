@@ -107,7 +107,6 @@ class Program
         Console.WriteLine("Please select your choice: ");
         string choice = Console.ReadLine() ?? "";
         return choice;
-
     }
     static void AddNewGunpla(List<GunplaKit> ownedKits)
     {

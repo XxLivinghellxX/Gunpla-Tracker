@@ -156,7 +156,7 @@ class Program
         Console.WriteLine($"Build Type : {newKit.Type}");
         Console.WriteLine("=====================================");
         Console.WriteLine("Would you like to continue (Press [X]) to close the application)");
-        string ExitOption = Console.ReadLine();
+        string ExitOption = Console.ReadLine()  ?? "";
         if (ExitOption.Equals("X", StringComparison.OrdinalIgnoreCase))
         {
             Console.WriteLine("Have a good day building Gunplas!");
@@ -170,7 +170,7 @@ class Program
             Console.WriteLine("You have no kits. Time to buy more!");
             Console.WriteLine();
             Console.WriteLine("Would you like to continue (Press [X]) to close the application)");
-            string ExitOption = Console.ReadLine();
+            string ExitOption = Console.ReadLine() ?? "";
             if (ExitOption.Equals("X", StringComparison.OrdinalIgnoreCase))
             {
                 Console.WriteLine("Have a good day building Gunplas!");
@@ -256,7 +256,7 @@ class Program
             }
         }
 
-        while (true)
+        while (modifyKit != null)
             {
                 Console.WriteLine();
                 Console.WriteLine("=====================================");
@@ -373,7 +373,7 @@ class Program
         }
         Console.WriteLine();
         Console.WriteLine("Would you like to continue (Press [X]) to close the application)");
-        string ExitOption = Console.ReadLine();
+        string ExitOption = Console.ReadLine() ?? "";
         if (ExitOption.Equals("X", StringComparison.OrdinalIgnoreCase))
         {
             Console.WriteLine("Have a good day building Gunplas!");

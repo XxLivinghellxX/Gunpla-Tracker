@@ -183,26 +183,16 @@ class Program
         Console.WriteLine("Which kit would you like to modify? Please enter the name of the kit: ");
         string kitToModify = Console.ReadLine() ?? "";
 
-        int matchCount = 0;
         bool ValidateKitName = false;
         GunplaKit? modifyKit = null;
 
         //Search for the kit
         while (!ValidateKitName)
         {
-            matchCount = 0; //always reset matchCount to 0 before searching for matching kits
             modifyKit = null;
             Console.WriteLine("Search result...");
-
-            List<GunplaKit> matchingKits = new List<GunplaKit>();
-            foreach (GunplaKit kit in ownedKits)
-            {
-                if (kit.Name.Contains(kitToModify, StringComparison.OrdinalIgnoreCase))
-                {
-                    matchingKits.Add(kit);
-                    matchCount++;
-                }
-            }
+            List<GunplaKit> matchingKits = FindMatchingKits(ownedKits, kitToModify);
+            int matchCount = matchingKits.Count;
 
             if (matchCount == 0)
             {
@@ -238,7 +228,6 @@ class Program
                     {
                         modifyKit = matchingKits[selectedIndex - 1];
                         ValidateKitName = true;
-                        matchCount = 1; 
                         break;
                        
                     }
@@ -354,6 +343,11 @@ class Program
     static List<GunplaKit> FindMatchingKits( List<GunplaKit> ownedKits, string searchTerm)
     {
         List<GunplaKit> matchingKits = new List<GunplaKit>();
+        if (string.IsNullOrWhiteSpace(searchTerm)) //return empty list if search term is null or whitespace. no need to search thorugh whole list
+        {
+            return matchingKits;
+        }
+
         foreach (GunplaKit kit in ownedKits)
         {
             if (kit.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
@@ -362,7 +356,7 @@ class Program
             }
         }
     return matchingKits;
-}  
+    }  
     
     static void ViewCollection(List<GunplaKit> ownedKits)
     {

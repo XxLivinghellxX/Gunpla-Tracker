@@ -4,25 +4,25 @@ class Program
     {
         List<GunplaKit> ownedKits = new List<GunplaKit>();
 
-        //#region manualData 
-        //{
-        //    GunplaKit kit1 = new GunplaKit();
-        //    kit1.Name = "Destiny Gundam";
-        //    kit1.Grade = GunplaGrade.HG;
-        //    kit1.Status = BuildStatus.Completed;
-        //    kit1.Type = BuildType.StraightBuild;
-        //    ownedKits.Add(kit1);
-        //}
+        #region manualData 
+        {
+            GunplaKit kit1 = new GunplaKit();
+            kit1.Name = "Destiny Gundam";
+            kit1.Grade = GunplaGrade.HG;
+            kit1.Status = BuildStatus.Completed;
+            kit1.Type = BuildType.StraightBuild;
+            ownedKits.Add(kit1);
+        }
 
-        //{
-        //    GunplaKit kit2 = new GunplaKit();
-        //    kit2.Name = "Unicorn Gundam";
-        //    kit2.Grade = GunplaGrade.HG;
-        //    kit2.Status = BuildStatus.Completed;
-        //    kit2.Type = BuildType.CustomBuild;
-        //    ownedKits.Add(kit2);
-        //}
-        //#endregion
+        {
+            GunplaKit kit2 = new GunplaKit();
+            kit2.Name = "Unicorn Gundam";
+            kit2.Grade = GunplaGrade.HG;
+            kit2.Status = BuildStatus.Completed;
+            kit2.Type = BuildType.CustomBuild;
+            ownedKits.Add(kit2);
+        }
+        #endregion
 
         #region mainLoop
         bool running = true;
@@ -74,7 +74,6 @@ class Program
             Console.WriteLine();
         }
     }
-
 
 
     static bool GoBackToMenu(string input)
@@ -201,6 +200,8 @@ class Program
                 if (kit.Name.Contains(kitToModify, StringComparison.OrdinalIgnoreCase))
                 {
                     matchingKits.Add(kit);
+                    matchCount++;
+
                 }
             }
 
@@ -215,35 +216,40 @@ class Program
                 }
             }
 
-            else if (matchCount > 1 && modifyKit != null)
-            {
-                Console.WriteLine();
-                Console.WriteLine("Multiple matching kits found.");
-                Console.WriteLine("Please select the kit you want to modify from the list below .");
-                for (int i = 0; i < matchingKits.Count; i++)
+            else if (matchCount > 1 )
+            {   
+                while (true)
                 {
-                    Console.WriteLine($"{i + 1}) {matchingKits[i].Name} ({matchingKits[i].Grade})");
-                }          
-                Console.WriteLine();
-                Console.WriteLine("Enter the number of the kit you want to modify, or press [O] to go back to menu.");
-                kitToModify = Console.ReadLine() ?? "";
-                if (GoBackToMenu(kitToModify))
-                {
-                    break;
+                    Console.WriteLine();
+                    Console.WriteLine("Multiple matching kits found.");
+                    Console.WriteLine("Please select the kit you want to modify from the list below .");
+                    for (int i = 0; i < matchingKits.Count; i++)
+                    {
+                        Console.WriteLine($"{i + 1}) {matchingKits[i].Name} ({matchingKits[i].Grade})");
+                    }          
+                    Console.WriteLine();
+                    Console.WriteLine("Enter the number of the kit you want to modify, or press [O] to go back to menu.");
+                    kitToModify = Console.ReadLine() ?? "";
+                
+                    if (GoBackToMenu(kitToModify))
+                    {   
+                        ValidateKitName = true;
+                        break;
+                    }
+                    else if (int.TryParse(kitToModify, out int selectedIndex) && selectedIndex >= 1 && selectedIndex <= matchingKits.Count)
+                    {
+                        modifyKit = matchingKits[selectedIndex - 1];
+                        ValidateKitName = true;
+                        break;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid selection. Please try again.");
+                    }
                 }
-                else if (int.TryParse(kitToModify, out int selectedIndex) && selectedIndex >= 1 && selectedIndex <= matchingKits.Count)
-                {
-                    modifyKit = matchingKits[selectedIndex - 1];
-                    matchCount = 1; // Set matchCount to 1 to exit the loop
-                }
-                else
-                {
-                    Console.WriteLine("Invalid selection. Please try again.");
-                }
-
             }
 
-            else if (matchCount == 1 && modifyKit != null)
+            else if (matchCount == 1 )
             {
                 ValidateKitName = true;
 

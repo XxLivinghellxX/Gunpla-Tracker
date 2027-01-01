@@ -1,0 +1,89 @@
+[33mcommit e60fb83d4d8ac824f2ba0c79893eff2a60f9eee6[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mstaging[m[33m)[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Fri Jan 1 01:56:32 2027 +1100
+
+    no bug: stage null bux is fixed
+
+[33mcommit 56895faa285e00973189c39555632f79ea2eb1e0[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Fri Jan 1 01:53:50 2027 +1100
+
+    fix bug null stage
+
+[33mcommit c0b3572156fd86491bb06b3867118dbaa8f194d2[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Fri Jan 1 01:36:35 2027 +1100
+
+    bug: cant update stage after null
+
+[33mcommit 4a625bb74a0130eea3209df66a5edf81340d16cb[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Fri Jan 1 00:52:14 2027 +1100
+
+    fix general for modify
+
+[33mcommit 082ef8a518a667e8441942df9668e7f39e991fbe[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Thu Dec 31 22:45:38 2026 +1100
+
+    second day
+
+[33mcommit 03e36f06227c3bc386ce0a1746f4a53b47bf8efa[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Wed Dec 30 00:30:39 2026 +1100
+
+    message for clear stage
+
+[33mcommit 07c7039be7d602366ac1e50328c8841e6770ab0c[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Wed Dec 30 00:23:02 2026 +1100
+
+    clean enum validation in A
+
+[33mcommit 6a0234cef61ecf632646963c26f75378362208d3[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Tue Dec 29 23:19:32 2026 +1100
+
+    add no backlog valdiation to B and C
+
+[33mcommit 0a1f41275de92939d7ad3a22960eb9d4bde6e7fc[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Tue Dec 29 22:48:36 2026 +1100
+
+    fix null mopdify name -work
+
+[33mcommit eefe54e15f6d2be31b9c10a0ec272c5ed2759930[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Tue Dec 29 22:48:13 2026 +1100
+
+    fix null mopdify name -work
+
+[33mcommit 0b8238601df64c5edb13f070e551660c1df825dd[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Tue Dec 29 22:34:19 2026 +1100
+
+    fix null validation in modify
+
+[33mcommit 229094671bb4145bf9e0d331a25e1a5c05f6bf9e[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Tue Dec 29 22:32:10 2026 +1100
+
+    fix null validation in modify
+
+[33mcommit fe55f693750ba77538cbffec22e7deec0bb4d013[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Tue Dec 29 22:19:43 2026 +1100
+
+    fix exit
+
+[33mcommit d94027265bc6714967b31d04d858d3894582c59f[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Tue Dec 29 22:11:32 2026 +1100
+
+    fix exit
+
+[33mcommit 183b303f5277c2b3773b4d88029ebf3205118cfb[m[33m ([m[1;31morigin/staging[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m
+Author: XxLivinghellxX <147920407+XxLivinghellxX@users.noreply.github.com>
+Date:   Mon Dec 28 23:33:58 2026 +1100
+
+    beginning

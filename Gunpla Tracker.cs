@@ -194,13 +194,13 @@ class Program
             matchCount = 0; //always reset matchCount to 0 before searching for matching kits
             modifyKit = null;
             Console.WriteLine("Search result...");
+
+            List<GunplaKit> matchingKits = new List<GunplaKit>();
             foreach (GunplaKit kit in ownedKits)
             {
                 if (kit.Name.Contains(kitToModify, StringComparison.OrdinalIgnoreCase))
                 {
-                    Console.WriteLine(kit.Name);
-                    matchCount++;
-                    modifyKit = kit;
+                    matchingKits.Add(kit);
                 }
             }
 
@@ -211,19 +211,36 @@ class Program
                 kitToModify = Console.ReadLine() ?? "";
                 if (GoBackToMenu(kitToModify))
                 {
-                    break; // or return test 
+                    break; 
                 }
             }
 
             else if (matchCount > 1 && modifyKit != null)
             {
                 Console.WriteLine();
-                Console.WriteLine("Multiple matching kits found. Please refine your search or press [O] to go back to menu.");
+                Console.WriteLine("Multiple matching kits found.");
+                Console.WriteLine("Please select the kit you want to modify from the list below .");
+                for (int i = 0; i < matchingKits.Count; i++)
+                {
+                    Console.WriteLine($"{i + 1}) {matchingKits[i].Name} ({matchingKits[i].Grade})");
+                }          
+                Console.WriteLine();
+                Console.WriteLine("Enter the number of the kit you want to modify, or press [O] to go back to menu.");
                 kitToModify = Console.ReadLine() ?? "";
                 if (GoBackToMenu(kitToModify))
                 {
                     break;
                 }
+                else if (int.TryParse(kitToModify, out int selectedIndex) && selectedIndex >= 1 && selectedIndex <= matchingKits.Count)
+                {
+                    modifyKit = matchingKits[selectedIndex - 1];
+                    matchCount = 1; // Set matchCount to 1 to exit the loop
+                }
+                else
+                {
+                    Console.WriteLine("Invalid selection. Please try again.");
+                }
+
             }
 
             else if (matchCount == 1 && modifyKit != null)
